@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# UV / Virtual Environment
+.venv/
+
+# Data & Persistence (Crucial for a DB project)
+*.db
+*.sqlite3
+memories.db
+
+# Environment variables
+.env
+.venv
+.env.local
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.nosepy
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Vector VonDoom Specific
+log.txt
+*.log

@@ -1,0 +1,40 @@
+[project]
+name = "mnemosyne"
+version = "0.1.0"
+description = "A cognitive memory system for LLMs - not a generic vector database"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Cognitive Architect"}]
+
+dependencies = [
+    "numpy>=1.21.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+]
+embeddings = [
+    "sentence-transformers>=2.2.0",
+]
+llm = [
+    "openai>=1.0.0",
+]
+all = [
+    "mnemosyne[dev,embeddings,llm]",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.2",
+]

@@ -48,6 +48,18 @@ Periodic consolidation:
 - Abstracts clusters into summaries
 - Old details → General knowledge
 
+### 🚀 Groq Support
+Mnemosyne supports ultra-fast cognition using the [Groq SDK](https://github.com/groq/groq-python). This allows the system to interpret and classify memories in milliseconds.
+
+```python
+from mnemosyne import MemoryStore
+from mnemosyne.cognition import GroqCognitionProcessor
+
+# Initialize with Groq
+groq_processor = GroqCognitionProcessor(model="llama-3.3-70b-versatile")
+store = MemoryStore(cognition_processor=groq_processor)
+```
+
 ### 📊 Memory Types
 
 | Type | Description | Decay Rate |
@@ -83,7 +95,7 @@ uv sync --all-extras
 ## Quick Start
 
 ```python
-from memory import MemoryStore
+from mnemosyne import MemoryStore
 
 store = MemoryStore()
 
@@ -109,7 +121,7 @@ print(f"Deleted: {result.deleted_count}, Consolidated: {result.consolidated_coun
 ## Architecture
 
 ```
-memory/
+mnemosyne/
 ├── core/
 │   ├── memory.py      # Memory dataclass and types
 │   └── store.py       # Main MemoryStore orchestrator
@@ -137,13 +149,16 @@ python examples/agent_simulation.py
 
 # Time-based decay demo
 python examples/time_decay.py
+
+# Interactive chat with Groq (requires GROQ_API_KEY)
+python examples/interactive_chat.py
 ```
 
 ## Testing
 
 ```bash
-pip install -e ".[dev]"
-pytest
+uv sync --all-extras
+uv run pytest
 ```
 
 ## Design Decisions

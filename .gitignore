@@ -23,6 +23,7 @@ wheels/
 
 # UV / Virtual Environment
 .venv/
+.env
 
 # Data & Persistence (Crucial for a DB project)
 *.db

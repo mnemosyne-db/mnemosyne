@@ -73,8 +73,10 @@ class MemoryStore:
     _storage: Optional[MemoryStorage] = field(default=None, repr=False)
     _index: Optional[VectorIndex] = field(default=None, repr=False)
     _embedder: Optional[EmbeddingBackend] = field(default=None, repr=False)
-    _cognition: Optional[CognitionProcessor] = field(default=None, repr=False)
     _consolidator: Optional[MemoryConsolidator] = field(default=None, repr=False)
+    
+    # Publicly accessible components
+    cognition_processor: Optional[CognitionProcessor] = field(default=None)
     
     # In-memory cache of all memories (keyed by ID)
     _memories: Dict[str, Memory] = field(default_factory=dict, repr=False)
@@ -100,12 +102,12 @@ class MemoryStore:
             self._index = VectorIndex(dimension=self.embedding_dimension)
         
         # Initialize cognition
-        if self._cognition is None:
+        if self.cognition_processor is None:
             if self.use_mock_cognition:
-                self._cognition = MockCognitionProcessor()
+                self.cognition_processor = MockCognitionProcessor()
             else:
                 from mnemosyne.cognition.processor import OpenAICognitionProcessor
-                self._cognition = OpenAICognitionProcessor()
+                self.cognition_processor = OpenAICognitionProcessor()
         
         # Initialize storage
         if self._storage is None:
@@ -168,7 +170,7 @@ class MemoryStore:
             detected_tags = tags or []
         else:
             # Process through LLM
-            processed = self._cognition.process(content, context)
+            processed = self.cognition_processor.process(content, context)
             compressed = processed.compressed_summary
             detected_type = memory_type or processed.memory_type
             detected_confidence = confidence or processed.confidence

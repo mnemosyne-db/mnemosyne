@@ -315,3 +315,88 @@ Respond in JSON format:
             confidence=float(result["confidence"]),
             tags=result.get("tags", []),
         )
+
+
+class GroqCognitionProcessor(CognitionProcessor):
+    """
+    LLM-based cognition processor using Groq API.
+    
+    Fastest cognition path using Groq's LPU. Requires:
+        pip install groq
+    
+    Set GROQ_API_KEY environment variable.
+    """
+    
+    SYSTEM_PROMPT = """You are a cognitive memory processor. Your job is to:
+1. Extract the semantic INTENT from the user's input
+2. Classify the memory type (belief, intent, open_loop, fact, preference, action)
+3. Compress the input to its essential meaning
+4. Estimate confidence in this information (0-1)
+
+Memory Types:
+- belief: Something the person believes or thinks is true
+- intent: A goal, plan, or intention
+- open_loop: A question, uncertainty, or pending item
+- fact: Objective factual information
+- preference: A like, dislike, or preference
+- action: Something that was done or happened
+
+Respond in JSON format:
+{
+    "compressed_summary": "the essential meaning in 1-2 sentences",
+    "memory_type": "one of the types above",
+    "confidence": 0.0-1.0,
+    "tags": ["relevant", "tags"]
+}"""
+    
+    def __init__(self, model: str = "llama-3.3-70b-versatile"):
+        """
+        Initialize with Groq client.
+        
+        Args:
+            model: Groq model to use
+        """
+        try:
+            from groq import Groq
+        except ImportError:
+            raise ImportError(
+                "groq required. Install with: pip install groq"
+            )
+        
+        import os
+        if not os.environ.get("GROQ_API_KEY"):
+            raise ValueError("GROQ_API_KEY environment variable required")
+        
+        self._client = Groq()
+        self._model = model
+    
+    def process(
+        self,
+        raw_text: str,
+        context: Optional[str] = None
+    ) -> ProcessedMemory:
+        """Process text using Groq."""
+        import json
+        
+        user_prompt = f"Process this memory:\n\n{raw_text}"
+        if context:
+            user_prompt += f"\n\nContext: {context}"
+        
+        response = self._client.chat.completions.create(
+            model=self._model,
+            messages=[
+                {"role": "system", "content": self.SYSTEM_PROMPT},
+                {"role": "user", "content": user_prompt},
+            ],
+            response_format={"type": "json_object"},
+            temperature=0.1,  # Lower for stability on smaller models
+        )
+        
+        result = json.loads(response.choices[0].message.content)
+        
+        return ProcessedMemory(
+            compressed_summary=result["compressed_summary"],
+            memory_type=MemoryType(result["memory_type"]),
+            confidence=float(result["confidence"]),
+            tags=result.get("tags", []),
+        )

@@ -9,6 +9,7 @@ authors = [{name = "Cognitive Architect"}]
 
 dependencies = [
     "numpy>=1.21.0",
+    "python-dotenv>=1.0.0",
 ]
 
 [project.optional-dependencies]
@@ -21,6 +22,7 @@ embeddings = [
 ]
 llm = [
     "openai>=1.0.0",
+    "groq>=0.9.0",
 ]
 all = [
     "mnemosyne[dev,embeddings,llm]",

@@ -184,4 +184,4 @@ As memories accumulate, we need to abstract. Instead of 10 memories about "datab
 
 ## License
 
-MIT
+[MIT](LICENSE)
